@@ -1,0 +1,121 @@
+---
+title: Core Features of EVISYN
+description: Explore the essential tools in EVISYN that streamline literature review processes with AI assistance.
+---
+
+## Overview
+
+EVISYN provides AI-powered tools to simplify systematic literature reviews. You can summarize documents, organize projects, collaborate with teams, and search efficiently. These features help researchers process large volumes of papers quickly.
+
+<Columns cols={2}>
+  <Card title="AI Summarization" icon="zap" href="#ai-summarization">
+    Extract key insights from PDFs and articles automatically.
+  </Card>
+  <Card title="Project Organization" icon="folder" href="#organization">
+    Tag and categorize your literature collections with ease.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share projects and workflows with your research team.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="#search">
+    Filter results precisely across your document library.
+  </Card>
+</Columns>
+
+## AI-Driven Document Summarization and Extraction
+
+Upload PDFs or text files to EVISYN, and the AI generates concise summaries and extracts entities like authors, methods, and findings.
+
+<Steps>
+  <Step title="Upload Document" icon="upload">
+    Select your file from the dashboard.
+  </Step>
+  <Step title="Process with AI" icon="zap">
+    Click "Summarize" to run extraction.
+  </Step>
+  <Step title="Review Output" icon="check-circle">
+    Edit and export the structured data.
+  </Step>
+</Steps>
+
+Integrate via API for automation:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/summarize', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({ document: 'path/to/paper.pdf' })
+  });
+  const summary = await response.json();
+  ```
+  ```python
+  import requests
+  response = requests.post(
+    'https://api.example.com/v1/summarize',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={'document': 'path/to/paper.pdf'}
+  )
+  summary = response.json()
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Start with clean PDFs for best extraction accuracy.
+</Callout>
+
+## Project Organization and Tagging Systems
+
+Organize reviews into projects with custom tags. Assign labels like "relevant", "duplicate", or "high-priority".
+
+<Tabs>
+  <Tab title="Web UI" icon="monitor">
+    Drag files into projects and apply tags via the sidebar.
+  </Tab>
+  <Tab title="API Tagging" icon="code">
+    ```javascript
+    await fetch('https://api.example.com/v1/projects/YOUR_PROJECT_ID/tags', {
+      method: 'POST',
+      body: JSON.stringify({ documentId: 'doc-123', tags: ['relevant', 'RCT'] })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Collaboration and Sharing Workflows
+
+Invite team members to projects. Set permissions for view, edit, or export.
+
+<Expandable title="Advanced Permissions" default-open="false">
+
+  - **Viewer**: Read summaries and search results.
+  - **Editor**: Add tags and notes.
+  - **Admin**: Manage members and exports.
+
+  Use share links for quick access without accounts.
+
+</Expandable>
+
+## Advanced Search and Filtering Capabilities
+
+Combine keywords, tags, dates, and AI-suggested filters.
+
+| Filter Type | Description | Example |
+|-------------|-------------|---------|
+| Keyword | Full-text search | "machine learning" |
+| Tag | Custom labels | `relevant` OR `excluded` |
+| Date Range | Publication years | 2020-2024 |
+| Author | Extracted names | "Smith J" |
+
+```mermaid
+graph TD
+    A[Search Query] --> B[Apply Filters]
+    B --> C[AI Ranking]
+    C --> D[Results]
+```
+
+<Callout kind="info">
+  Save frequent searches as presets for reuse.
+</Callout>
+
+These features integrate seamlessly. Next, explore [quickstart](/quickstart) for hands-on setup.

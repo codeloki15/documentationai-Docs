@@ -1,0 +1,130 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to EVISYN.
+---
+
+## Recent Updates
+
+EVISYN releases updates regularly to enhance your systematic literature review workflow. Check this page for the latest features, improvements, and fixes.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered duplicate detection that identifies and removes redundant studies with 95% accuracy.
+- Introduced collaborative review mode, allowing teams to annotate and screen papers in real-time.
+- New export options for RIS, BibTeX, and CSV formats directly from the dashboard.
+
+## Improvements
+
+- Optimized search speed by 40% for large query results.
+- Enhanced the AI screening model with better handling of systematic review PRISMA guidelines.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated PubMed and Google Scholar APIs for seamless literature import.
+- Added customizable screening criteria with drag-and-drop prioritization.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues when importing from multiple databases.
+- Resolved PDF extraction errors for scanned documents.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core AI screening engine for automated title/abstract review.
+- Dashboard with visualization of review progress and inclusion/exclusion rates.
+- Basic user authentication and project management.
+
+## Breaking Changes
+
+- Updated API endpoints to use `https://api.evisyn.com/v1/` prefix (previously `/api/`).
+
+</Update>
+
+## Upcoming Roadmap
+
+Discover what's coming next to make your literature reviews even more efficient.
+
+<Columns cols={2}>
+  <Card title="Advanced Synthesis" icon="trending-up" href="/guides/synthesis">
+    AI-generated summaries and evidence tables from screened studies.
+  </Card>
+  <Card title="Multi-Language Support" icon="globe" href="/configuration/language">
+    Full support for non-English literature searches and translations.
+  </Card>
+  <Card title="Integration Hub" icon="plug" href="/authentication/integrations">
+    Webhooks and Zapier support for workflow automation.
+  </Card>
+  <Card title="Risk of Bias Tool" icon="shield" href="/features/rob">
+    Automated ROBINS-I and RoB 2.0 assessments.
+  </Card>
+</Columns>
+
+## How to Upgrade
+
+<Callout kind="info">
+  EVISYN is a cloud service—updates deploy automatically. Refresh your dashboard at `https://dashboard.evisyn.com` to access new features.
+</Callout>
+
+For self-hosted installations, follow these steps:
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+    Export your projects:
+
+````bash
+curl -H "Authorization: Bearer YOUR_TOKEN" \
+  https://api.evisyn.com/v1/projects/export \
+  -o backup.json
+````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm update @evisyn/cli
+````
+      </Tab>
+      <Tab title="Docker" icon="docker">
+````bash
+docker pull evisyn/selfhost:latest
+docker-compose up -d
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+    Check version:
+
+````bash
+evisyn --version
+````
+
+  </Step>
+</Steps>
+
+## Stay Informed
+
+Subscribe to updates via email or follow our GitHub repository. Enable notifications in your account settings to get release alerts directly.
+
+<Expandable title="Detailed Release Notes" default-open="false">
+  For full changelogs including commit hashes, visit our [GitHub releases](https://github.com/evisyn/evisyn/releases).
+</Expandable>
+
+<Callout kind="tip">
+  Found a bug? Report it via the feedback form in your dashboard.
+</Callout>
